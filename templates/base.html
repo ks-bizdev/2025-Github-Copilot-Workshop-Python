@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ポモドーロタイマー{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Meta tags for SEO and sharing -->
+    <meta name="description" content="シンプルで使いやすいポモドーロテクニックタイマー。25分の集中作業と5分の休憩を効率的に管理します。">
+    <meta name="keywords" content="ポモドーロ, タイマー, 集中, 生産性, 時間管理">
+    
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div id="app" class="app-container">
+        <header class="app-header">
+            <h1 class="app-title">
+                <span class="icon">🍅</span>
+                ポモドーロタイマー
+            </h1>
+        </header>
+        
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2025 ポモドーロタイマー. すべての権利を保留します。</p>
+        </footer>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/pomodoro.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

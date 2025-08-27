@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="timer-container">
+    <!-- セッション情報表示 -->
+    <div class="session-info">
+        <div id="session-type" class="session-type">
+            <span class="session-icon">💼</span>
+            <span class="session-text">作業セッション</span>
+        </div>
+        <div id="session-counter" class="session-counter">
+            セッション: <span id="completed-sessions">0</span>
+        </div>
+    </div>
+    
+    <!-- メインタイマー表示 -->
+    <div class="timer-display">
+        <div id="timer" class="timer-clock">
+            <span id="minutes">25</span>:<span id="seconds">00</span>
+        </div>
+        <div id="timer-progress" class="timer-progress">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+    </div>
+    
+    <!-- コントロールボタン -->
+    <div class="controls">
+        <button id="start-pause-btn" class="btn btn-primary" aria-label="タイマーを開始">
+            <span class="btn-icon">▶️</span>
+            <span class="btn-text">開始</span>
+        </button>
+        <button id="reset-btn" class="btn btn-secondary" aria-label="タイマーをリセット">
+            <span class="btn-icon">🔄</span>
+            <span class="btn-text">リセット</span>
+        </button>
+    </div>
+    
+    <!-- 設定パネル（Phase 3で実装予定） -->
+    <div class="settings-panel" style="display: none;">
+        <h3>設定</h3>
+        <div class="setting-item">
+            <label for="work-duration">作業時間 (分):</label>
+            <input type="number" id="work-duration" min="1" max="60" value="25">
+        </div>
+        <div class="setting-item">
+            <label for="break-duration">休憩時間 (分):</label>
+            <input type="number" id="break-duration" min="1" max="30" value="5">
+        </div>
+        <div class="setting-item">
+            <label for="long-break-duration">長い休憩時間 (分):</label>
+            <input type="number" id="long-break-duration" min="1" max="60" value="15">
+        </div>
+        <button id="save-settings" class="btn btn-secondary">設定を保存</button>
+    </div>
+</div>
+
+<!-- 通知許可要求モーダル（Phase 2で実装予定） -->
+<div id="notification-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <h3>通知の許可</h3>
+        <p>セッション完了時に通知を表示するために、ブラウザの通知許可が必要です。</p>
+        <div class="modal-actions">
+            <button id="allow-notifications" class="btn btn-primary">許可する</button>
+            <button id="deny-notifications" class="btn btn-secondary">許可しない</button>
+        </div>
+    </div>
+</div>
+
+<!-- ローディング表示 -->
+<div id="loading" class="loading" style="display: none;">
+    <div class="loading-spinner"></div>
+    <p>読み込み中...</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// グローバル設定
+window.POMODORO_CONFIG = {
+    API_BASE_URL: '/api',
+    DEFAULT_WORK_DURATION: 25 * 60,
+    DEFAULT_BREAK_DURATION: 5 * 60,
+    DEFAULT_LONG_BREAK_DURATION: 15 * 60,
+    SESSIONS_UNTIL_LONG_BREAK: 4,
+    UPDATE_INTERVAL: 1000  // 1秒間隔で更新
+};
+
+// アプリケーション初期化
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof PomodoroApp !== 'undefined') {
+        window.pomodoroApp = new PomodoroApp();
+        window.pomodoroApp.init();
+    }
+});
+</script>
+{% endblock %}
